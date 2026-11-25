@@ -2,23 +2,9 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createProduct } from '../api/products'
 import { useProductForm } from '../hooks/useProductForm'
+import Field from '../components/Field'
 import deleteIcon from '../assets/icons/ic_x_circle.svg'
 import './RegistrationPage.css'
-
-function Field({ id, label, error, after, children }) {
-  return (
-    <div className="registration-field">
-      <label className="registration-label" htmlFor={id}>
-        {label}
-      </label>
-      <div>
-        {children}
-        {error && <span className="registration-field-error">{error}</span>}
-        {after}
-      </div>
-    </div>
-  )
-}
 
 function RegistrationPage() {
   const navigate = useNavigate()
@@ -69,7 +55,7 @@ function RegistrationPage() {
           등록
         </button>
       </div>
-      <div className="registration-fields">
+      <div>
         <Field id="name" label="상품명" error={errors.name}>
           <input
             id="name"
