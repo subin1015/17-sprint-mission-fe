@@ -23,7 +23,7 @@
 
 .pagination-button.is-active {
   border: 0;
-  background-color: #2F80ED;
+  background-color: #2f80ed;
   color: var(--color-gray-50);
 }
 

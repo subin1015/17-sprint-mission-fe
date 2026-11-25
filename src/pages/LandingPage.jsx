@@ -14,8 +14,7 @@ function LandingPage() {
           <div className="landing-hero-inner">
             <div className="landing-hero-text">
               <h1>
-                일상의 모든 물건을{' '}
-                <br className="landing-br" />
+                일상의 모든 물건을 <br className="landing-br" />
                 거래해 보세요
               </h1>
               <Link to="/items" className="landing-hero-btn">

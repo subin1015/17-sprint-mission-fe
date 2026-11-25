@@ -4,7 +4,13 @@ const WINDOW_SIZE = 5
 
 function ChevronIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M9.5 4.67 6 8.17l3.5 3.5"
         stroke="#4B5563"

@@ -1,6 +1,11 @@
 import axiosInstance from './axiosInstance'
 
-export async function getProducts({ page = 1, pageSize = 10, keyword, signal } = {}) {
+export async function getProducts({
+  page = 1,
+  pageSize = 10,
+  keyword,
+  signal,
+} = {}) {
   const params = { page, pageSize }
   if (keyword) {
     params.keyword = keyword
