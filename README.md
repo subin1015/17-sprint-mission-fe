@@ -29,6 +29,7 @@ cp .env.example .env   # API 주소 설정 (VITE_BASE_URL)
 npm run dev            # 개발 서버 (http://localhost:5173)
 npm run build          # 빌드
 npm run lint           # 린트
+npm run format         # Prettier로 코드 정리
 ```
 
 `.env.example`의 `VITE_BASE_URL`은 배포된 백엔드 주소로 되어 있어 그대로 복사해서 쓰면 바로 동작합니다.
@@ -76,8 +77,7 @@ npm run lint           # 린트
 - 상품명, 상품 소개, 판매가격, 태그를 입력하고 "등록"을 누르면 `POST /products`로 등록한 뒤 해당 상품의 상세 페이지(`/items/:id`)로 이동합니다.
 - 등록에 실패하면 서버가 준 오류 메시지를 보여줍니다.
 - 태그는 입력 후 Enter를 누르면 칩으로 쌓이고, 칩의 X 버튼으로 지울 수 있습니다. 같은 태그는 한 번만 들어갑니다.
-- 칩으로 만들지 않아도 태그 입력창에 글자가 있으면 등록할 때 함께 보냅니다.
-- 모든 값이 규칙을 통과하고 태그가 하나 이상일 때만 "등록" 버튼이 활성화됩니다.
+- 모든 값이 규칙을 통과하고 태그(칩)가 하나 이상일 때만 "등록" 버튼이 활성화됩니다. 태그 입력창에 글자만 있고 Enter를 누르지 않으면 태그로 등록되지 않습니다.
 
 | 필드 | 규칙 | 에러 메시지 |
 | --- | --- | --- |
@@ -124,7 +124,8 @@ npm run lint           # 린트
     │   └── ProductDetailPage.jsx
     ├── components/
     │   ├── Layout.jsx         # 헤더 + 본문(Outlet) + 푸터
-    │   ├── Header.jsx, LandingHeader.jsx, Footer.jsx
+    │   ├── Header.jsx, LandingHeader.jsx, Footer.jsx, Logo.jsx
+    │   ├── Field.jsx          # 라벨 + 입력창 + 오류 메시지 묶음
     │   ├── AllProducts.jsx    # 제목, 검색, 정렬, 목록, 페이지네이션
     │   ├── ProductCard.jsx, SortDropdown.jsx, Pagination.jsx
     │   └── FeatureSection.jsx # 랜딩의 기능 소개 섹션
