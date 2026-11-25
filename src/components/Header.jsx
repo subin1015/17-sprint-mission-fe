@@ -1,6 +1,5 @@
-import { Link, NavLink } from 'react-router-dom'
-import logo from '../assets/logo.png'
-import logoMobile from '../assets/logo-mobile.png'
+import { NavLink } from 'react-router-dom'
+import Logo from './Logo'
 import './Header.css'
 
 function Header() {
@@ -8,18 +7,15 @@ function Header() {
     <header className="header">
       <div className="header-inner">
         <nav className="header-nav">
-          <Link to="/" className="header-logo">
-            <picture>
-              <source media="(max-width: 743px)" srcSet={logoMobile} />
-              <img src={logo} alt="판다마켓" />
-            </picture>
-          </Link>
+          <Logo className="header-logo" />
           <ul className="header-menu">
             <li>
               <a href="#">자유게시판</a>
             </li>
             <li>
-              <NavLink to="/items" end>중고마켓</NavLink>
+              <NavLink to="/items" end>
+                중고마켓
+              </NavLink>
             </li>
           </ul>
         </nav>
